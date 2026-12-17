@@ -988,6 +988,55 @@ const alumniEntries = [
 
 const publications = [
   {
+    meta: "2026-12-17 · ICLR 2027",
+    title: {
+      zh: "实验室两篇论文被ICLR 2027接收",
+      en: "Two NODI Lab Papers Accepted to ICLR 2027",
+    },
+    text: {
+      zh: "两项研究分别探讨如何利用不完全可靠的请求配对信息评估在线模型，以及如何从多模态大模型的内部表征中识别图文组合风险。",
+      en: "The papers examine how imperfect request matching affects online model selection and how internal representations reveal safety risks in image–text pairs.",
+    },
+    detail: {
+      zh: [
+        {
+          title: "论文一｜请求配对信息如何影响影子评估中的模型选择",
+          paragraphs: [
+            "《The Decision Value of Imperfect Provenance: A Minimax Characterization for Shadow Evaluation》由马亦曈担任第一作者，燕刚教授担任通讯作者。",
+            "在线系统可以让候选模型在后台处理与线上模型相同的请求，从而减少请求难度差异对比较结果的干扰。如果日志无法可靠地还原请求配对，如何判断哪些比较更值得信赖？研究表明，即使两个系统的配对准确率相同，它们在相同评估预算下的决策表现也可能相差很大。",
+            "研究团队用后验污染谱刻画高质量配对出现的频率及其残余错配风险，推导出仅相差对数因子的极小极大遗憾上下界。在一组预先设定的全预算模拟实验中，研究者分别计算了 12 种模型性能差距下的平均累积遗憾。取其中的最大值，未加权配对为 61.70，校准后的逆方差加权为 15.41，仅利用配对可靠性排序的方法为 16.41。该指标越低，说明模型选择造成的累积损失越小。",
+          ],
+        },
+        {
+          title: "论文二｜SEFIR 通过融合内部表征检测多模态安全风险",
+          paragraphs: [
+            "《SEFIR: Safety Detection in Frozen Multimodal Large Language Models via Internal Evidence Fusion》由胡文晗担任第一作者，王喆教授担任第二作者，燕刚教授担任通讯作者。",
+            "一张图片和一段提示词单独看都可能无害，组合后却可能产生风险。SEFIR 保持多模态大模型的主干参数冻结，从视觉编码器、多模态投影层和语言模型中筛选有助于判断风险的特征，再根据各组件在独立验证集上的表现融合这些特征，训练轻量级分类器。",
+            "研究团队在四种主干模型和七个多模态安全基准上评估了 SEFIR。以 Qwen3-VL-8B 为例，SEFIR 在七个基准上的平均宏观 F1 分数（Macro-F1）为 90.02%，同一主干上的 SafeGRPO 为 67.20%。论文主表中的 SEFIR 结果来自一次固定随机种子的运行。",
+          ],
+        },
+      ],
+      en: [
+        {
+          title: "Paper 1 | How much is a reliable request match worth?",
+          paragraphs: [
+            "“The Decision Value of Imperfect Provenance: A Minimax Characterization for Shadow Evaluation” is by Yitong Ma (first author) and Prof. Gang Yan (corresponding author).",
+            "Shadow evaluation runs a candidate model alongside the production model. Comparing the two on the same request helps control for differences in request difficulty. When logs leave the pairing uncertain, two systems with identical matching accuracy can yield sharply different regret under the same evaluation budget.",
+            "The authors introduce a posterior-contamination spectrum that captures how often reliable comparisons occur and how much uncertainty remains. They derive minimax regret bounds that match up to logarithmic factors. In a prespecified full-budget simulation, the maximum mean cumulative regret across 12 tested performance gaps was 61.70 for unweighted pairing, 15.41 for calibrated inverse-variance weighting, and 16.41 for a method using only the reliability ranking.",
+          ],
+        },
+        {
+          title: "Paper 2 | Detecting multimodal safety risks with SEFIR",
+          paragraphs: [
+            "“SEFIR: Safety Detection in Frozen Multimodal Large Language Models via Internal Evidence Fusion” is by Wenhan Hu (first author), Prof. Zhe Wang (second author), and Prof. Gang Yan (corresponding author).",
+            "An image and a prompt can each appear harmless in isolation yet pose a risk together. SEFIR selects informative features from the visual encoder, multimodal projector, and language model. It weights each component by its performance on held-out data and trains a lightweight classifier while keeping the backbone frozen.",
+            "The study evaluates four backbones on seven safety benchmarks. With Qwen3-VL-8B, SEFIR averaged 90.02% macro-F1 across the benchmarks, compared with 67.20% for SafeGRPO. The main table reports a single fixed-seed run for SEFIR.",
+          ],
+        },
+      ],
+    },
+  },
+  {
     meta: "2026-11-13 · ACM KDD 2027",
     title: {
       zh: "实验室两篇论文被ACM KDD 2027接收",
@@ -1358,7 +1407,6 @@ const publications = [
 
 const featuredNewsItems = [
   {
-    pinned: true,
     date: "2026-09-11",
     meta: { zh: "更新于 2026-09-11 · 博士招生", en: "Updated Sep 11, 2026 · Ph.D. Admissions" },
     title: {
@@ -1732,6 +1780,20 @@ function compareFeaturedNews(a, b) {
 const curatedPaperOutcomeItems = [
   {
     year: "2027",
+    title: "The Decision Value of Imperfect Provenance: A Minimax Characterization for Shadow Evaluation",
+    venue: "ICLR 2027",
+    authors: "Yitong Ma, Gang Yan",
+    topic: { zh: "影子评估与在线决策", en: "Shadow evaluation and online decision-making" },
+  },
+  {
+    year: "2027",
+    title: "SEFIR: Safety Detection in Frozen Multimodal Large Language Models via Internal Evidence Fusion",
+    venue: "ICLR 2027",
+    authors: "Wenhan Hu, Zhe Wang, Gang Yan",
+    topic: { zh: "多模态大模型安全检测", en: "Multimodal safety detection" },
+  },
+  {
+    year: "2027",
     title: "Spectral-Constrained Robust Aggregation for Secure LoRA-Based Federated Learning",
     venue: "ACM KDD 2027",
     authors: "Wenhan Hu, Zhe Wang, Rui Huang, Gang Yan",
@@ -1867,7 +1929,7 @@ const curatedPaperOutcomeItems = [
     venue: "ICLR 2026",
     authors: "Gang Yan",
     topic: { zh: "大模型容量扩展", en: "LLM capacity expansion" },
-    url: "https://www.gyan23.com/",
+    url: "https://openreview.net/forum?id=GGrLeik2qo",
   },
   {
     year: "2025",
@@ -2069,7 +2131,7 @@ function getPaperVenuePriority(item) {
 
 function getPaperPublicationTypePriority(item) {
   const venue = getPaperSortText(item.venue);
-  if (/\bTransactions?\b/i.test(venue)) return 1;
+  if (/\b(?:Transactions?|TIOT|TGRS|TON)\b/i.test(venue)) return 1;
   return 0;
 }
 
